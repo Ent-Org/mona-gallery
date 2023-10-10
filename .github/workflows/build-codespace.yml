@@ -10,4 +10,4 @@ jobs:
     steps:
       - run: gh codespace create --devcontainer-path .devcontainer\devcontainer.json
         env:
-          GITHUB_TOKEN: ${{ secrets.CODESPACE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
