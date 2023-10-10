@@ -1,4 +1,4 @@
-name: Create GitHub Codespace
+name: Create GitHub Codespace with REST API
 
 on:
   push:
@@ -13,26 +13,33 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v2
 
-    - name: Set up GitHub CLI
-      uses: actions/setup-node@v2
-      with:
-        node-version: '14'
-
-    - name: Install GitHub CLI
-      run: |
-        npm install -g github-cli
-      env:
-        NODE_OPTIONS: "--max-old-space-size=4096"
-
-    - name: Log in to GitHub CLI
-      run: |
-        echo ${{ secrets.GITHUB_TOKEN }} | gh auth login --with-token
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
     - name: Create GitHub Codespace
       run: |
-        gh codespaces create --name "my-codespace"
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        ACCESS_TOKEN="${{ secrets.GITHUB_TOKEN }}"
+        REPO_OWNER= ${{ github.repository_owner }}
+        REPO_NAME= ${{ github.event.repository.name }}
 
+        # Get the repository details to retrieve the repository ID
+        REPO_RESPONSE=$(curl -s -X GET -H "Authorization: token $ACCESS_TOKEN" \
+          "https://api.github.com/repos/$REPO_OWNER/$REPO_NAME")
+
+        # Parse the repository ID from the response
+        REPO_ID=$(echo $REPO_RESPONSE | jq -r '.id')
+
+        # Create a Codespace request
+        CODESPACE_RESPONSE=$(curl -s -X POST -H "Authorization: token $ACCESS_TOKEN" \
+          -H "Accept: application/vnd.github.v3+json" \
+          -d "{\"ref\": \"main\", \"name\": \"my-codespace\"}" \
+          "https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/codespaces")
+
+        # Parse the Codespace ID from the response
+        CODESPACE_ID=$(echo $CODESPACE_RESPONSE | jq -r '.id')
+
+        # Start the Codespace
+        curl -s -X POST -H "Authorization: token $ACCESS_TOKEN" \
+          -H "Accept: application/vnd.github.v3+json" \
+          "https://api.github.com/codespaces/$CODESPACE_ID/start"
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        REPO_OWNER: ${{ github.repository_owner }}
+        REPO_NAME: ${{ github.event.repository.name }}
