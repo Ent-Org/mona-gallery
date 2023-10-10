@@ -1,15 +1,38 @@
-name: "Build Codespace from Template"
+name: Create GitHub Codespace
+
 on:
   push:
     branches:
       - main
 
 jobs:
-  create_codespace:
+  create-codespace:
     runs-on: ubuntu-latest
+
     steps:
-      - run: gh codespace create
-        env:
-          GH_TOKEN: ${{ github.token }}
-          OWNER: ${{ github.repository_owner }}
-          REPO: ${{ github.event.repository.name }}
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up GitHub CLI
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+
+    - name: Install GitHub CLI
+      run: |
+        npm install -g github-cli
+      env:
+        NODE_OPTIONS: "--max-old-space-size=4096"
+
+    - name: Log in to GitHub CLI
+      run: |
+        echo ${{ secrets.GITHUB_TOKEN }} | gh auth login --with-token
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Create GitHub Codespace
+      run: |
+        gh codespaces create --name "my-codespace"
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
