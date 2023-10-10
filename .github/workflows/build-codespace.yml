@@ -8,8 +8,8 @@ jobs:
   create_codespace:
     runs-on: ubuntu-latest
     steps:
-      - run: gh codespace create -R OWNER/REPO
+      - run: gh codespace create
         env:
-          GITHUB_TOKEN: ${{ secrets.CODESPACE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
