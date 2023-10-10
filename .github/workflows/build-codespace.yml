@@ -18,8 +18,7 @@ jobs:
 #        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Create GitHub Codespace
-     # run: gh cs create --display-name "my-codespace" --branch "main"
-      run: gh codespace list
+      run: gh cs create --devcontainer-path ".devcontainer\devcontainer.json"
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         OWNER: ${{ github.repository_owner }}
