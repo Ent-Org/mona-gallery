@@ -1,0 +1,13 @@
+name: "Build Codespace from Template"
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  create_codespace:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh codespace create --devcontainer-path .devcontainer\devcontainer.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.CODESPACE_TOKEN }}
