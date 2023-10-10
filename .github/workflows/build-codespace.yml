@@ -19,6 +19,6 @@ jobs:
 
     - name: Create GitHub Codespace
       run: |
-        gh codespaces create --name "my-codespace"
+        gh codespace create --name "my-codespace"
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
