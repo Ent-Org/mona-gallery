@@ -5,11 +5,12 @@ on:
   push:
     branches:
       - main
-
+env:
+    GH_TOKEN: ""
 jobs:
   create-codespace:
     runs-on: ubuntu-latest
-
+    
     steps:
 
 #    - name: Log in to GitHub CLI
@@ -18,14 +19,9 @@ jobs:
 #      env:
 #        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: Unset GITHUB_TOKEN
-      run: |
-        unset GITHUB_TOKEN
-      shell: bash
-
     - name: Create GitHub Codespace
       run: |
-        gh auth login --with-token <<<"${{ secrets.GITHUB_TOKEN }}"
+        gh auth login --with-token <<<"$GH_TOKEN"
         gh config set cli.stored-codespaces all --value none
         gh cs create --devcontainer-path ".devcontainer\devcontainer.json"
       env:
