@@ -10,6 +10,6 @@ jobs:
     steps:
       - run: gh codespace create -R OWNER/REPO
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.CODESPACE_TOKEN }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
