@@ -1,3 +1,4 @@
+
 name: Create GitHub Codespace
 
 on:
@@ -25,6 +26,7 @@ jobs:
     - name: Create GitHub Codespace
       run: |
         gh auth login --with-token <<<"${{ secrets.GITHUB_TOKEN }}"
+        gh config set cli.stored-codespaces all --value none
         gh cs create --devcontainer-path ".devcontainer\devcontainer.json"
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
