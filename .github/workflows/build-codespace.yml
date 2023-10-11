@@ -19,7 +19,8 @@ jobs:
 
     - name: Create GitHub Codespace
       run: |
-        gh auth login --with-token <<<"${{ secrets.CODESPACE_TOKEN }}"
+        #gh auth login --with-token <<<"${{ secrets.GITHUB_TOKEN }}"
+        echo ${{ secrets.GITHUB_TOKEN }} | gh auth login --with-token
         gh cs create --devcontainer-path ".devcontainer\devcontainer.json"
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
