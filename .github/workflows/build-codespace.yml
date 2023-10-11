@@ -1,6 +1,4 @@
-
 name: Create GitHub Codespace
-
 on:
   push:
     branches:
@@ -8,21 +6,10 @@ on:
 jobs:
   create-codespace:
     runs-on: ubuntu-latest
-    
     steps:
-
-#    - name: Log in to GitHub CLI
-#      run: |
-#        echo ${{ secrets.GITHUB_TOKEN }} | gh auth login --with-token
-#      env:
-#        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Create GitHub Codespace
-      run: |
-        #gh auth login --with-token <<<"${{ secrets.GITHUB_TOKEN }}"
-        echo ${{ secrets.CODESPACE_TOKEN }} | gh auth login --with-token
-        gh cs create --devcontainer-path ".devcontainer\devcontainer.json"
+    # - run: gh codespace create -l “EastUs” -m “standardLinux32gb” --devcontainer-path “.devcontainer\devcontainer.json”
+    - run: gh codespace create --devcontainer-path “.devcontainer/devcontainer.json” -R “Ent-Org/mona-gallery” -b “main” -m “standardLinux32gb”
       env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.CODESPACE_SCOPE }}
         OWNER: ${{ github.repository_owner }}
         REPO: ${{ github.event.repository.name }}
