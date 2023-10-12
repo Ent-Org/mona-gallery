@@ -196,8 +196,14 @@ func (g *Gallery) Create(profile *OctoProfile) error {
 func (g Gallery) Update(profile *OctoProfile) error {
 	db := GetDb()
 
-	stmt, err := db.Prepare(fmt.Sprintf("UPDATE gallery SET title = '%s', description = '%s' WHERE id = %d and login = '%s'", g.Title, g.Description, g.ID, profile.Login))
+	stmt, err := db.Prepare("UPDATE gallery SET title = ?, description = ? WHERE id = ? and login = ?")
 	if err != nil {
+		log.Fatal(err)
+	}
+	_, err = stmt.Exec(g.Title, g.Description, g.ID, profile.Login)
+	if err != nil {
+		log.Fatal(err)
+	}	if err != nil {
 		return err
 	}
 	defer stmt.Close()
