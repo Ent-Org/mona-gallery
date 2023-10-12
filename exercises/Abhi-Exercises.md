@@ -43,4 +43,8 @@ Copilot will respond back with a regular expression pattern as shown below in th
 8. Under Seceet Scanning we will have a section called `Custom Patterns`. This is where we will create a new pattern to capture the secret `mona_value_abc124`. 
 9. Click on `New Pattern` and key in a Pattern name & the regular expression prompted by GitHub Copilot in step 3 under the section `Secret format (specified as a regular expression)`
 10. Provide a `Test string` to test that the regular expression captures your intended secret pattern. And then click on `Save and dry run`
+11. Once the dry run in over, click on `Publish pattern`. With this step completed, you can navigate to `Security` section in the repository and you can see that a new secret has been identified by GitHub Secret Scanning and has been flagged as a vulnerability
+
+![image](https://github.com/Ent-Org/mona-gallery/assets/79184790/c4ba9148-facb-44ad-92f5-8f9a854a56e9)
+
 
