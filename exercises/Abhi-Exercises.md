@@ -36,3 +36,11 @@ Copilot will respond back with a regular expression pattern as shown below in th
 ![image](https://github.com/advanced-security-demo/mona-gallery/assets/79184790/836d0a75-6838-412c-956a-46c2034176dd)
 
 4. In this case if you see, GitHub copilot has given us a very specific regular expression which which checks for a the string `mona_value_abc124` and gave us a regex as follows `mona_value_[a-zA-Z0-9]{6}`
+
+5. Next, navigate to your `Settings` section in your repository
+6. Click on the `Code security and analysis` section on the left navigation pane
+7. Next enable `Secret Scanning` option in the GitHub settings page
+8. Under Seceet Scanning we will have a section called `Custom Patterns`. This is where we will create a new pattern to capture the secret `mona_value_abc124`. 
+9. Click on `New Pattern` and key in a Pattern name & the regular expression prompted by GitHub Copilot in step 3 under the section `Secret format (specified as a regular expression)`
+10. Provide a `Test string` to test that the regular expression captures your intended secret pattern. And then click on `Save and dry run`
+
