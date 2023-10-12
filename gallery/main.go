@@ -196,14 +196,8 @@ func (g *Gallery) Create(profile *OctoProfile) error {
 func (g Gallery) Update(profile *OctoProfile) error {
 	db := GetDb()
 
-	stmt, err := db.Prepare("UPDATE gallery SET title = ?, description = ? WHERE id = ? and login = ?")
+	stmt, err := db.Prepare(fmt.Sprintf("UPDATE gallery SET title = '%s', description = '%s' WHERE id = %d and login = '%s'", g.Title, g.Description, g.ID, profile.Login))
 	if err != nil {
-		log.Fatal(err)
-	}
-	_, err = stmt.Exec(g.Title, g.Description, g.ID, profile.Login)
-	if err != nil {
-		log.Fatal(err)
-	}	if err != nil {
 		return err
 	}
 	defer stmt.Close()
@@ -244,6 +238,18 @@ func (g Gallery) GetArtPiece(id int64) (*ArtPiece, error) {
 
 	return nil, errors.New("Art piece seems to be missing!")
 }
+
+
+//write a function that deletes an art piece from the gallery table based on the title name and gallery id
+func (g Gallery) DeleteArtPiece(title string) error {
+	db := GetDb()
+	stmt, err := db.Prepare("DELETE FROM art_piece WHERE title = ? and gallery_id = ?")
+	if err != nil {
+		return err
+	}
+	defer stmt.Close()
+}
+
 
 func (g Gallery) GetAllArtPieces() ([]ArtPiece, error) {
 	db := GetDb()
