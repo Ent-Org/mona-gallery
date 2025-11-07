@@ -38,7 +38,12 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             "/repos/$REPO_OWNER/$REPO_NAME/code-scanning/alerts" \
-            --jq '.[] | "Alert #\(.number): \(.rule.description)\n  Severity: \(.rule.severity)\n  State: \(.state)\n  Location: \(.most_recent_instance.location.path):\(.most_recent_instance.location.start_line)\n  Created: \(.created_at)\n"' \
+            --jq '.[] | 
+              "Alert #\(.number): \(.rule.description)\n" +
+              "  Severity: \(.rule.severity)\n" +
+              "  State: \(.state)\n" +
+              "  Location: \(.most_recent_instance.location.path):\(.most_recent_instance.location.start_line)\n" +
+              "  Created: \(.created_at)\n"' \
             || echo "No code scanning alerts found or unable to retrieve alerts."
           
           echo ""
@@ -55,12 +60,15 @@ jobs:
           echo "## Vulnerability Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           
-          # Count alerts by state
-          OPEN_COUNT=$(gh api \
+          # Fetch open alerts once and cache to file
+          gh api \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             "/repos/$REPO_OWNER/$REPO_NAME/code-scanning/alerts?state=open" \
-            --jq 'length' 2>/dev/null || echo "0")
+            > /tmp/open_alerts.json 2>/dev/null || echo "[]" > /tmp/open_alerts.json
+          
+          # Count from cached data
+          OPEN_COUNT=$(cat /tmp/open_alerts.json | jq 'length')
           
           CLOSED_COUNT=$(gh api \
             -H "Accept: application/vnd.github+json" \
@@ -74,10 +82,9 @@ jobs:
           echo "### Open Alerts Details" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           
-          # List open alerts in a table
-          gh api \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "/repos/$REPO_OWNER/$REPO_NAME/code-scanning/alerts?state=open" \
-            --jq '"| Alert # | Severity | Description | Location |", "|---------|----------|-------------|----------|", (.[] | "| \(.number) | \(.rule.severity) | \(.rule.description) | `\(.most_recent_instance.location.path):\(.most_recent_instance.location.start_line)` |")' \
-            >> $GITHUB_STEP_SUMMARY 2>/dev/null || echo "No open alerts found." >> $GITHUB_STEP_SUMMARY
+          # Generate table from cached data
+          cat /tmp/open_alerts.json | jq -r '
+            "| Alert # | Severity | Description | Location |",
+            "|---------|----------|-------------|----------|",
+            (.[] | "| \(.number) | \(.rule.severity) | \(.rule.description) | `\(.most_recent_instance.location.path):\(.most_recent_instance.location.start_line)` |")
+          ' >> $GITHUB_STEP_SUMMARY 2>/dev/null || echo "No open alerts found." >> $GITHUB_STEP_SUMMARY
