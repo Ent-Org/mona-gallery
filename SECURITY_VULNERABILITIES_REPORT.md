@@ -77,9 +77,8 @@ The repository appears to be a microservices-based application with the followin
 ## Limitations and Constraints
 
 ### API Permission Constraints
-The GitHub API integration currently lacks the following required permissions:
-- `security_events:read` - Required for code scanning alerts
-- `security_events:read` - Required for secret scanning alerts
+The GitHub API integration currently lacks the following required permission:
+- `security_events:read` - Required for code scanning and secret scanning alerts
 
 Without these permissions, the following data cannot be accessed:
 - ✗ Code scanning vulnerabilities (CodeQL, third-party tools)
@@ -144,9 +143,7 @@ To obtain comprehensive security vulnerability data, consider:
 **Resolution Required**: The GitHub API integration needs elevated permissions (`security_events:read`) to access code scanning and secret scanning alerts. Once permissions are granted, this assessment can be re-run to provide a comprehensive security vulnerability report.
 
 **Alternative Access**: Security vulnerability data can be manually reviewed at:
-- https://github.com/Ent-Org/mona-gallery/security/code-scanning
-- https://github.com/Ent-Org/mona-gallery/security/secret-scanning
-- https://github.com/Ent-Org/mona-gallery/security/dependabot
+- https://github.com/Ent-Org/mona-gallery/security
 
 ---
 
