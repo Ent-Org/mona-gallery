@@ -41,14 +41,14 @@ r, err := stmt.Exec(g.Title, g.Description, g.ID, profile.Login)
 
 ### 3. Vulnerable JWT Library - HIGH
 **Location**: `gallery/go.mod`  
-**Severity**: High (CVE-2020-26160)  
+**Severity**: High (CVE-2020-26160, excessive memory allocation)  
 **Status**: ✅ Fixed
 
-**Description**: Using archived library `dgrijalva/jwt-go` with known vulnerabilities.
+**Description**: Using archived library `dgrijalva/jwt-go` with known vulnerabilities. Additionally, jwt-go versions < 4.5.2 allow excessive memory allocation during header parsing.
 
-**Fix**: Upgraded to maintained fork:
+**Fix**: Upgraded to maintained fork with latest security patches:
 ```
-github.com/dgrijalva/jwt-go v3.2.0 → github.com/golang-jwt/jwt/v4 v4.5.0
+github.com/dgrijalva/jwt-go v3.2.0 → github.com/golang-jwt/jwt/v4 v4.5.2
 ```
 
 ### 4. Outdated Spring Boot - HIGH
