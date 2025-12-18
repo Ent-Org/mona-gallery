@@ -10,6 +10,9 @@ import static org.hamcrest.Matchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 public class JwtTest {
+	// Test-only secret - NOT FOR PRODUCTION USE
+	private static final String TEST_JWT_SECRET = "NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc=";
+	
     @Test
 	public void testJWT() {
 		String token = generateJwtToken();
@@ -18,8 +21,7 @@ public class JwtTest {
 	}
 
 	private String generateJwtToken() {
-		String secretString = "NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc0ODE5OTMyNzQ4MTk5MzI3NDgxOTkzMjc=";
-		SecretKeySpec secretKey = new SecretKeySpec(secretString.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+		SecretKeySpec secretKey = new SecretKeySpec(TEST_JWT_SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
 		String token = Jwts.builder()
 				.subject("githubMona")
 				.expiration(new Date(2929, 11, 25))

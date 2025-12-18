@@ -80,7 +80,7 @@ def authenticate(code):
 
     token = jwt.encode(claimset, JWT_SECRET, algorithm='HS256')
 
-    return {'token': token.decode()}
+    return {'token': token}
 
 if __name__ == "__main__":
     app.run(
