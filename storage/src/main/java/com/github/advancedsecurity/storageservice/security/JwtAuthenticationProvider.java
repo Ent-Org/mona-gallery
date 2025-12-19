@@ -45,12 +45,12 @@ public class JwtAuthenticationProvider implements AuthenticationProvider {
 		try {
             SecretKeySpec secretKey = new SecretKeySpec(this.secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
 		    
-            Jws<Claims> jws = Jwts.parserBuilder()
-            .deserializeJsonWith(new JacksonDeserializer(Maps.of("profile", Profile.class).build()))
+            Jws<Claims> jws = Jwts.parser()
+            .json(new JacksonDeserializer(Maps.of("profile", Profile.class).build()))
             .requireIssuer(this.issuer)
-            .setSigningKey(secretKey)
+            .verifyWith(secretKey)
             .build()
-            .parseClaimsJws(bearer.getToken());
+            .parseSignedClaims(bearer.getToken());
 
             return new JwtAuthenticationToken(jws);
         } catch (JwtException ex) {

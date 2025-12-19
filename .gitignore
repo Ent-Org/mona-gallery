@@ -21,3 +21,13 @@
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode
+
+# Security - Don't commit private keys or secrets
+auth/resources/service-key1.json
+*.pem
+*.key
+.env
+
+# Build artifacts
+gallery/gallery-service
+auth/auth

@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dgrijalva/jwt-go"
+	"github.com/golang-jwt/jwt/v4"
 	"github.com/gorilla/mux"
 	_ "github.com/mattn/go-sqlite3"
 )
@@ -196,13 +196,13 @@ func (g *Gallery) Create(profile *OctoProfile) error {
 func (g Gallery) Update(profile *OctoProfile) error {
 	db := GetDb()
 
-	stmt, err := db.Prepare(fmt.Sprintf("UPDATE gallery SET title = '%s', description = '%s' WHERE id = %d and login = '%s'", g.Title, g.Description, g.ID, profile.Login))
+	stmt, err := db.Prepare("UPDATE gallery SET title = ?, description = ? WHERE id = ? and login = ?")
 	if err != nil {
 		return err
 	}
 	defer stmt.Close()
 
-	r, err := stmt.Exec()
+	r, err := stmt.Exec(g.Title, g.Description, g.ID, profile.Login)
 	if err != nil {
 		return err
 	}
@@ -248,6 +248,17 @@ func (g Gallery) DeleteArtPiece(title string) error {
 		return err
 	}
 	defer stmt.Close()
+
+	r, err := stmt.Exec(title, g.ID)
+	if err != nil {
+		return err
+	}
+
+	if i, err := r.RowsAffected(); err != nil || i != 1 {
+		return errors.New("Unable to delete art piece")
+	}
+
+	return nil
 }
 
 
